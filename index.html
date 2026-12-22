@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brilian Sportartcular 2026</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #1e293b;
+      background-color: #f4f8fd;
+      background-image:
+        linear-gradient(to right, rgba(147, 197, 253, 0.28) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(147, 197, 253, 0.28) 1px, transparent 1px);
+      background-size: 32px 32px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* STICKY NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-left img {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-center {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #475569;
+    }
+
+    .nav-center button {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #475569;
+      padding: 7px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-center button.active {
+      background-color: #dbeafe;
+      color: #00529c;
+      font-weight: 600;
+    }
+
+    .nav-center button:hover:not(.active) {
+      color: #00529c;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nav-right img {
+      height: 34px;
+      width: auto;
+      display: block;
+    }
+
+    .hamburger-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid #e2e8f0;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .hamburger-btn span {
+      width: 16px;
+      height: 2px;
+      background-color: #00529c;
+      border-radius: 2px;
+    }
+
+    /* MAIN CONTAINER */
+    main {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+      flex: 1;
+    }
+
+    /* HERO SECTION */
+    .hero-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 24px 0 48px;
+      flex-wrap: wrap;
+    }
+
+    .hero-collage {
+      height: 155px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-collage img {
+      height: 100%;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .hero-logo img {
+      height: 130px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    /* SECTION HEADING */
+    .section-block {
+      margin-bottom: 48px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #00529c;
+      margin-bottom: 20px;
+    }
+
+    .section-heading::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 24px;
+      background-color: #00529c;
+      border-radius: 2px;
+    }
+
+    /* LIVE STREAMING */
+    .live-empty-box {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px 24px;
+      font-size: 13.5px;
+      color: #64748b;
+    }
+
+    /* JADWAL PERTANDINGAN */
+    .sport-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .sport-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      transition: all 0.2s;
+    }
+
+    .sport-card:hover {
+      border-color: #00529c;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0, 82, 156, 0.08);
+    }
+
+    .sport-card-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sport-icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .sport-icon-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sport-info h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+
+    .sport-info span {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .arrow-right {
+      color: #94a3b8;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* VIDEO HIGHLIGHT */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .video-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .video-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0, 82, 156, 0.08);
+    }
+
+    .video-thumb {
+      width: calc(100% - 20px);
+      margin: 10px auto 0;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: #00529c;
+      position: relative;
+    }
+
+    .video-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      display: block;
+      /* Memotong tepat 45px (12.5%) bar hitam atas & bawah bawaan 480x360 */
+      clip-path: inset(12.5% 0 12.5% 0 round 14px);
+      transform: scaleY(1.3333);
+    }
+
+    .video-meta {
+      padding: 14px 16px;
+    }
+
+    .video-meta h3 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .video-meta p {
+      font-size: 12.5px;
+      color: #64748b;
+    }
+
+    /* DOKUMENTASI */
+    .doc-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+    }
+
+        .doc-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: all 0.2s;
+    }
+
+    .doc-card:hover {
+      border-color: #00529c;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(0, 82, 156, 0.08);
+    }
+
+    .doc-img-box {
+      width: 100%;
+      aspect-ratio: 1 / 1.05;
+      background-color: #ffffff;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .doc-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      /* Memotong bingkai biru atas-bawah dan sisa logo kecil di pojok kanan atas gambar */
+      transform: scale(1.18);
+    }
+
+    .doc-label {
+      padding: 14px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      background-color: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      position: relative;
+      z-index: 2;
+    }
+
+
+    .doc-note {
+      margin-top: 16px;
+      font-size: 12.5px;
+      color: #64748b;
+    }
+
+    /* LIVE COMMENT (2 KOLOM) */
+    .live-comment-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .comment-form-card {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .comment-form-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: #1e293b;
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: #00529c;
+    }
+
+    .btn-submit {
+      background-color: #00529c;
+      color: #ffffff;
+      border: none;
+      padding: 9px 24px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .comment-scroll-box {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 12px;
+      max-height: 330px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .comment-item {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .comment-author {
+      font-size: 14px;
+      font-weight: 700;
+      color: #00529c;
+      margin-bottom: 2px;
+    }
+
+    .comment-meta {
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+
+    .comment-text {
+      font-size: 13.5px;
+      color: #1e293b;
+      line-height: 1.45;
+    }
+
+    /* HALAMAN KLASEMEN */
+    .page-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: #00529c;
+      margin-bottom: 10px;
+    }
+
+    .page-subtitle {
+      font-size: 13.5px;
+      color: #64748b;
+      margin-bottom: 18px;
+    }
+
+    .medal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      color: #64748b;
+    }
+
+    .medal-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .medal-gold { background-color: #fef08a; border: 1px solid #facc15; }
+    .medal-silver { background-color: #e2e8f0; border: 1px solid #cbd5e1; }
+    .medal-bronze { background-color: #fed7aa; border: 1px solid #fb923c; }
+
+    .table-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      background-color: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    th, td {
+      padding: 15px 16px;
+      font-size: 13.5px;
+      text-align: center;
+    }
+
+    th.col-unit, td.unit-cell {
+      text-align: left;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    tbody tr.has-medal td:first-child {
+      border-left: 4px solid #00529c;
+    }
+
+    .unit-name {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .unit-detail {
+      font-size: 11.5px;
+      color: #3b82f6;
+      margin-top: 3px;
+    }
+
+    .total-cell {
+      font-weight: 700;
+      color: #00529c;
+    }
+
+    /* HALAMAN ABOUT (TENTANG & 11 CABANG) */
+    .about-hero {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 48px;
+      align-items: center;
+      padding: 16px 0 56px;
+    }
+
+    .about-photo {
+      display: flex;
+      justify-content: center;
+    }
+
+    .about-photo img {
+      max-width: 340px;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .about-info img {
+      height: 92px;
+      width: auto;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .about-desc {
+      font-size: 15px;
+      color: #334155;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .about-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #00529c;
+    }
+
+    .about-sub-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #00529c;
+      margin-bottom: 24px;
+    }
+
+    .about-sports-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .about-sport-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .about-sport-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .about-sport-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-sport-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .about-bottom-row {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .about-bottom-row .about-sport-card {
+      width: calc(25% - 14px);
+      min-width: 220px;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #00529c;
+      color: #ffffff;
+      padding: 40px 24px 36px;
+      margin-top: auto;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-logo-box {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 32px;
+      background-color: #ffffff;
+      padding: 18px 32px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .footer-logo-box img {
+      height: 44px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .copyright {
+      font-size: 12.5px;
+      color: #e2e8f0;
+    }
+
+    @media (max-width: 900px) {
+      .sport-grid, .doc-grid, .about-sports-grid { grid-template-columns: repeat(2, 1fr); }
+      .video-grid, .live-comment-grid, .about-hero { grid-template-columns: 1fr; }
+    }
+
+        /* MOBILE DRAWER MENU */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 76px;
+      left: 0;
+      right: 0;
+      background-color: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e2e8f0;
+      padding: 16px 24px 20px;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 99;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu button {
+      background: none;
+      border: none;
+      text-align: left;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      color: #475569;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .mobile-menu button.active {
+      background-color: #dbeafe;
+      color: #00529c;
+      font-weight: 700;
+    }
+
+    /* RESPONSIVE MOBILE (LAYAR HP <= 640px) */
+    @media (max-width: 640px) {
+      .nav-container {
+        height: 64px;
+        padding: 0 16px;
+      }
+
+      .nav-left img {
+        height: 28px;
+      }
+
+      .nav-center {
+        display: none;
+      }
+
+      .nav-right {
+        gap: 10px;
+      }
+
+      .nav-right img {
+        height: 26px;
+      }
+
+      .mobile-menu {
+        top: 64px;
+      }
+
+      main {
+        padding: 20px 16px 48px;
+      }
+
+      /* Hero Mobile */
+      .hero-section {
+        flex-direction: column;
+        gap: 16px;
+        padding: 12px 0 32px;
+      }
+
+      .hero-collage {
+        height: 125px;
+      }
+
+      .hero-logo img {
+        height: 95px;
+      }
+
+      .section-heading {
+        font-size: 18px;
+        margin-bottom: 14px;
+      }
+
+      /* Jadwal Pertandingan 2 Kolom di HP */
+      .sport-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .sport-card {
+        padding: 10px 12px;
+      }
+
+      .sport-card-left {
+        gap: 8px;
+      }
+
+      .sport-icon-box {
+        width: 38px;
+        height: 38px;
+      }
+
+      .sport-info h3 {
+        font-size: 12.5px;
+      }
+
+      .sport-info span {
+        font-size: 11px;
+      }
+
+      /* Video Highlight 1 Kolom di HP */
+      .video-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      /* Dokumentasi 2 Kolom di HP */
+      .doc-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      /* Live Comment 1 Kolom di HP */
+      .live-comment-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      /* Klasemen Mobile */
+      .page-title {
+        font-size: 24px;
+      }
+
+      .table-card {
+        overflow-x: auto;
+      }
+
+      th, td {
+        padding: 12px 10px;
+        font-size: 12.5px;
+      }
+
+      /* About Mobile */
+      .about-hero {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 8px 0 36px;
+        text-align: center;
+      }
+
+      .about-info img {
+        margin: 0 auto 16px;
+        height: 76px;
+      }
+
+      .about-sports-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .about-bottom-row .about-sport-card {
+        width: calc(50% - 5px);
+        min-width: unset;
+      }
+
+      /* Footer Mobile */
+      footer {
+        padding: 28px 16px 24px;
+      }
+
+      .footer-logo-box {
+        padding: 14px 18px;
+        gap: 18px;
+        justify-content: center;
+        width: 100%;
+      }
+
+      .footer-logo-box img {
+        height: 32px;
+      }
+    }
+
+        /* SIDEBAR DRAWER MENU (PERSIS SEPERTI GAMBAR) */
+    .drawer-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.55);
+      z-index: 200;
+    }
+
+    .drawer-overlay.open {
+      display: block;
+    }
+
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      right: -280px;
+      width: 260px;
+      height: 100vh;
+      background-color: #ffffff;
+      z-index: 201;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -8px 0 25px rgba(15, 23, 42, 0.15);
+      transition: right 0.25s ease;
+    }
+
+    .drawer-panel.open {
+      right: 0;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 8px 20px;
+    }
+
+    .drawer-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .drawer-close-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid #94a3b8;
+      background: #ffffff;
+      color: #475569;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .drawer-close-btn:hover {
+      border-color: #00529c;
+      color: #00529c;
+    }
+
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-nav button {
+      background: none;
+      border: none;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #334155;
+      padding: 12px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+
+    .drawer-nav button:hover:not(.active) {
+      background-color: #f8fafc;
+      color: #00529c;
+    }
+
+    .drawer-nav button.active {
+      background-color: #e0edff;
+      color: #00529c;
+      font-weight: 600;
+    }
+
+        /* ACCORDION DETAIL KLASEMEN */
+    .unit-detail {
+      cursor: pointer;
+    }
+
+    .unit-detail:hover {
+      text-decoration: underline;
+    }
+
+    tbody tr.has-medal {
+      cursor: pointer;
+    }
+
+    tbody tr.has-medal.expanded {
+      border-bottom: none;
+    }
+
+    tbody tr.detail-expand-row {
+      background-color: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    tbody tr.detail-expand-row td:first-child {
+      border-left: 4px solid #00529c;
+    }
+
+    .detail-expand-box {
+      padding: 10px 16px 14px;
+      text-align: center;
+    }
+
+    .detail-expand-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #00529c;
+      margin-bottom: 10px;
+    }
+
+    .detail-expand-list {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .detail-expand-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    .detail-expand-item strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="nav-container">
+      <div class="nav-left">
+        <img src="images/logo-danantara-indonesia.png" alt="Danantara Indonesia" />
+      </div>
+
+      <nav class="nav-center">
+        <button type="button" id="btn-home" class="active" onclick="showPage('home')">Home</button>
+        <button type="button" id="btn-klasemen" onclick="showPage('klasemen')">Klasemen</button>
+        <button type="button" id="btn-about" onclick="showPage('about')">About</button>
+      </nav>
+
+      <div class="nav-right">
+        <img src="images/logo-bri.png" alt="BRI Bank Rakyat Indonesia" />
+        <button type="button" class="hamburger-btn" onclick="toggleMobileMenu()" aria-label="Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+   <!-- SIDEBAR DRAWER MENU -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="toggleMobileMenu()"></div>
+  <aside class="drawer-panel" id="mobileMenu">
+    <div class="drawer-header">
+      <span class="drawer-title">Menu</span>
+      <button type="button" class="drawer-close-btn" onclick="toggleMobileMenu()" aria-label="Tutup">✕</button>
+    </div>
+    <nav class="drawer-nav">
+      <button type="button" id="m-btn-home" class="active" onclick="showPage('home'); toggleMobileMenu();">
+        <span>🏠</span> Home
+      </button>
+      <button type="button" id="m-btn-klasemen" onclick="showPage('klasemen'); toggleMobileMenu();">
+        <span>🏆</span> Klasemen
+      </button>
+      <button type="button" id="m-btn-about" onclick="showPage('about'); toggleMobileMenu();">
+        <span>ⓘ</span> About
+      </button>
+    </nav>
+  </aside>
+
+    <main>
+    <!-- ==================== 1. HALAMAN HOME ==================== -->
+    <div id="page-home">
+      <section class="hero-section">
+        <div class="hero-collage">
+          <img src="images/hero-image-2-transparent.png" alt="Insan BRILiaN" />
+        </div>
+        <div class="hero-logo">
+          <img src="images/logo-briliansportartcular.png" alt="Brilian Sportartcular" />
+        </div>
+      </section>
+
+      <section class="section-block">
+        <h2 class="section-heading">Live streaming</h2>
+        <div class="live-empty-box">
+          Belum ada siaran langsung hari ini. Cek jadwal siaran di halaman Live.
+        </div>
+      </section>
+
+      <section class="section-block">
+        <h2 class="section-heading">Jadwal pertandingan</h2>
+        <div class="sport-grid">
+          <a href="#" class="sport-card"><div class="sport-card-left"><div class="sport-icon-box"><img src="images/icon-estafet-run-nusantara-mentari.png" alt="Estafet Run" /></div><div class="sport-info"><h3>Estafet Run</h3><span>Olahraga</span></div></div><span class="arrow-right">›</span></a>
+          <a href="#" class="sport-card"><div class="sport-card-left"><div class="sport-icon-box"><img src="images/icon-basket-nusantara-mentari.png" alt="Basket" /></div><div class="sport-info"><h3>Basket</h3><span>Olahraga</span></div></div><span class="arrow-right">›</span></a>
+          <a href="#" class="sport-card"><div class="sport-card-left"><div class="sport-icon-box"><img src="images/icon-futsal-nusantara-mentari.png" alt="Futsal" /></div><div class="sport-info"><h3>Futsal</h3><span>Olahraga</span></div></div><span class="arrow-right">›</span></a>
+          <a href="#" class="sport-card"><div class="sport-card-left"><div class="sport-icon-box"><img src="images/icon-badminton-nusantara-mentari.png" alt="Badminton" /></div><div class="sport-info"><h3>Badminton</h3><span>Olahraga</span></div></div><span class="arrow-right">›</span></a>
+          <a href="#" class="sport-card"><div class="sport-card-left"><div class="sport-icon-box"><img src="images/icon-tenis-meja-nusantara-mentari.png" alt="Tenis Meja" /></div><div class="sport-info"><h3>Tenis Meja</h3><span>Olahraga</span></div></div><span class="arrow-right">›</span></a>
+          <a href="#" class="sport-card"><div class="sport-card-left"><div class="sport-icon-box"><img src="images/icon-padel-nusantara-mentari.png" alt="Padel" /></div><div class="sport-info"><h3>Padel</h3><span>Olahraga</span></div></div><span class="arrow-right">›</span></a>
+          <a href="#" class="sport-card"><div class="sport-card-left"><div class="sport-icon-box"><img src="images/icon-band-nusantara-mentari.png" alt="Band" /></div><div class="sport-info"><h3>Band</h3><span>Seni</span></div></div><span class="arrow-right">›</span></a>
+          <a href="#" class="sport-card"><div class="sport-card-left"><div class="sport-icon-box"><img src="images/icon-vocal-group-nusantara-mentari.png" alt="Vocal Group" /></div><div class="sport-info"><h3>Vocal Group</h3><span>Seni</span></div></div><span class="arrow-right">›</span></a>
+          <a href="#" class="sport-card"><div class="sport-card-left"><div class="sport-icon-box"><img src="images/icon-dance-nusantara-mentari.png" alt="Dance" /></div><div class="sport-info"><h3>Dance</h3><span>Seni</span></div></div><span class="arrow-right">›</span></a>
+          <a href="#" class="sport-card"><div class="sport-card-left"><div class="sport-icon-box"><img src="images/icon-standup-comedy-nusantara-mentari.png" alt="Stand-Up Comedy" /></div><div class="sport-info"><h3>Stand-Up Comedy</h3><span>Seni</span></div></div><span class="arrow-right">›</span></a>
+        </div>
+      </section>
+      <section class="section-block">
+        <h2 class="section-heading">Untuk kamu yang ketinggalan</h2>
+        <div class="video-grid">
+          <a href="#" class="video-card"><div class="video-thumb"><img src="images/hqdefault.jpg" alt="Dance Day 1" /></div><div class="video-meta"><h3>Dance · Day 1</h3><p>Kamis, 19 November 2026</p></div></a>
+          <a href="#" class="video-card"><div class="video-thumb"><img src="images/hqdefault(1).jpg" alt="Badminton Day 3" /></div><div class="video-meta"><h3>Badminton · Day 3</h3><p>Kamis, 19 November 2026</p></div></a>
+          <a href="#" class="video-card"><div class="video-thumb"><img src="images/hqdefault(2).jpg" alt="Padel Day 2" /></div><div class="video-meta"><h3>Padel · Day 2</h3><p>Kamis, 19 November 2026</p></div></a>
+          <a href="#" class="video-card"><div class="video-thumb"><img src="images/hqdefault(3).jpg" alt="Basket Day 5" /></div><div class="video-meta"><h3>Basket · Day 5</h3><p>Kamis, 19 November 2026</p></div></a>
+          <a href="#" class="video-card"><div class="video-thumb"><img src="images/hqdefault(4).jpg" alt="Basket Day 4" /></div><div class="video-meta"><h3>Basket · Day 4</h3><p>Rabu, 18 November 2026</p></div></a>
+          <a href="#" class="video-card"><div class="video-thumb"><img src="images/hqdefault(5).jpg" alt="Tenis Meja Day 2" /></div><div class="video-meta"><h3>Tenis Meja · Day 2</h3><p>Rabu, 18 November 2026</p></div></a>
+          <a href="#" class="video-card"><div class="video-thumb"><img src="images/hqdefault(6).jpg" alt="Padel Day 1" /></div><div class="video-meta"><h3>Padel · Day 1</h3><p>Rabu, 18 November 2026</p></div></a>
+          <a href="#" class="video-card"><div class="video-thumb"><img src="images/hqdefault(7).jpg" alt="Futsal Day 4" /></div><div class="video-meta"><h3>Futsal · Day 4</h3><p>Rabu, 18 November 2026</p></div></a>
+          <a href="#" class="video-card"><div class="video-thumb"><img src="images/hqdefault(8).jpg" alt="Vocal Group Day 1" /></div><div class="video-meta"><h3>Vocal Group · Day 1</h3><p>Rabu, 18 November 2026</p></div></a>
+          <a href="#" class="video-card"><div class="video-thumb"><img src="images/hqdefault(9).jpg" alt="Badminton Day 2" /></div><div class="video-meta"><h3>Badminton · Day 2</h3><p>Rabu, 18 November 2026</p></div></a>
+          <a href="#" class="video-card"><div class="video-thumb"><img src="images/hqdefault(10).jpg" alt="Tenis Meja Day 1" /></div><div class="video-meta"><h3>Tenis Meja · Day 1</h3><p>Selasa, 17 November 2026</p></div></a>
+          <a href="#" class="video-card"><div class="video-thumb"><img src="images/hqdefault(11).jpg" alt="Badminton Day 1" /></div><div class="video-meta"><h3>Badminton · Day 1</h3><p>Selasa, 17 November 2026</p></div></a>
+          <a href="#" class="video-card"><div class="video-thumb"><img src="images/hqdefault(12).jpg" alt="Futsal Day 3" /></div><div class="video-meta"><h3>Futsal · Day 3</h3><p>Selasa, 17 November 2026</p></div></a>
+          <a href="#" class="video-card"><div class="video-thumb"><img src="images/hqdefault(13).jpg" alt="Basket Day 3" /></div><div class="video-meta"><h3>Basket · Day 3</h3><p>Selasa, 17 November 2026</p></div></a>
+          <a href="#" class="video-card"><div class="video-thumb"><img src="images/hqdefault(14).jpg" alt="Band Day 1" /></div><div class="video-meta"><h3>Band · Day 1</h3><p>Selasa, 17 November 2026</p></div></a>
+          <a href="#" class="video-card"><div class="video-thumb"><img src="images/hqdefault(15).jpg" alt="Stand-Up Comedy Day 1" /></div><div class="video-meta"><h3>Stand-Up Comedy · Day 1</h3><p>Senin, 16 November 2026</p></div></a>
+          <a href="#" class="video-card"><div class="video-thumb"><img src="images/hqdefault(16).jpg" alt="Futsal Day 2" /></div><div class="video-meta"><h3>Futsal · Day 2</h3><p>Senin, 16 November 2026</p></div></a>
+          <a href="#" class="video-card"><div class="video-thumb"><img src="images/hqdefault(17).jpg" alt="Basket Day 2" /></div><div class="video-meta"><h3>Basket · Day 2</h3><p>Senin, 16 November 2026</p></div></a>
+          <a href="#" class="video-card"><div class="video-thumb"><img src="images/hqdefault(18).jpg" alt="Futsal Day 1" /></div><div class="video-meta"><h3>Futsal · Day 1</h3><p>Minggu, 15 November 2026</p></div></a>
+          <a href="#" class="video-card"><div class="video-thumb"><img src="images/hqdefault(19).jpg" alt="Basket Day 1" /></div><div class="video-meta"><h3>Basket · Day 1</h3><p>Minggu, 15 November 2026</p></div></a>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <h2 class="section-heading">Dokumentasi</h2>
+        <div class="doc-grid">
+          <a href="https://google.com" target="_blank" class="doc-card"><div class="doc-img-box"><img src="images/1794493910095.jpg" alt="Estafet Run" /></div><div class="doc-label">Estafet Run</div></a>
+          <a href="https://google.com" target="_blank" class="doc-card"><div class="doc-img-box"><img src="images/1794494181309.jpg" alt="Basket" /></div><div class="doc-label">Basket</div></a>
+          <a href="https://google.com" target="_blank" class="doc-card"><div class="doc-img-box"><img src="images/1794494310605.jpg" alt="Futsal" /></div><div class="doc-label">Futsal</div></a>
+          <a href="https://google.com" target="_blank" class="doc-card"><div class="doc-img-box"><img src="images/1794494401638.jpg" alt="Badminton" /></div><div class="doc-label">Badminton</div></a>
+          <a href="https://google.com" target="_blank" class="doc-card"><div class="doc-img-box"><img src="images/1794494596963.jpg" alt="Tenis Meja" /></div><div class="doc-label">Tenis Meja</div></a>
+          <a href="https://google.com" target="_blank" class="doc-card"><div class="doc-img-box"><img src="images/1794494716788.jpg" alt="Padel" /></div><div class="doc-label">Padel</div></a>
+          <a href="https://google.com" target="_blank" class="doc-card"><div class="doc-img-box"><img src="images/1794494799693.jpg" alt="Band" /></div><div class="doc-label">Band</div></a>
+          <a href="https://google.com" target="_blank" class="doc-card"><div class="doc-img-box"><img src="images/1794494889217.jpg" alt="Vocal Group" /></div><div class="doc-label">Vocal Group</div></a>
+          <a href="https://google.com" target="_blank" class="doc-card"><div class="doc-img-box"><img src="images/1794494978191.jpg" alt="Dance" /></div><div class="doc-label">Dance</div></a>
+          <a href="https://google.com" target="_blank" class="doc-card"><div class="doc-img-box"><img src="images/1794495063818.jpg" alt="Stand-Up Comedy" /></div><div class="doc-label">Stand-Up Comedy</div></a>
+          <a href="https://google.com" target="_blank" class="doc-card"><div class="doc-img-box"><img src="images/1795656031987.jpg" alt="Acara Puncak" /></div><div class="doc-label">Acara Puncak</div></a>
+        </div>
+        <p class="doc-note">Klik kartu untuk membuka album foto cabang di Google Drive. Album diperbarui setiap hari selama acara.</p>
+      </section>
+
+      <section class="section-block">
+        <h2 class="section-heading">Live comment</h2>
+        <div class="live-comment-grid">
+          <div class="comment-form-card">
+            <div class="comment-form-title">Kirim dukungan</div>
+            <form id="supportForm">
+              <div class="form-group"><input type="text" id="userName" class="form-input" placeholder="Masukkan nama" required /></div>
+              <div class="form-group"><input type="text" id="userUnit" class="form-input" placeholder="Masukkan unit kerja" required /></div>
+              <div class="form-group"><textarea id="userComment" rows="4" class="form-input" placeholder="Masukkan komentar" required></textarea></div>
+              <button type="submit" class="btn-submit">Kirim</button>
+            </form>
+          </div>
+          <div class="comment-scroll-box" id="commentContainer">
+            <div class="comment-item"><div class="comment-author">AdieRoots</div><div class="comment-meta">WB · 05/12/2026 08:58</div><p class="comment-text">Foto band kok g ad ya?</p></div>
+            <div class="comment-item"><div class="comment-author">Bima</div><div class="comment-meta">RO Banjarmasin · 25/11/2026 17:48</div><p class="comment-text">Itu foto tenis meja kok sedikit banget ya? Apa blm di upload atau gagal upload?</p></div>
+            <div class="comment-item"><div class="comment-author">Gottfried</div><div class="comment-meta">Unit Cilopadang · 20/11/2026 18:05</div><p class="comment-text">RO 11 YOGYAKARTA JUARAAA</p></div>
+            <div class="comment-item"><div class="comment-author">Nurmali</div><div class="comment-meta">KK kodam · 20/11/2026 17:19</div><p class="comment-text">Semangat terus kontingen kebanggaan kita semua!</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <!-- ==================== 2. HALAMAN KLASEMEN ==================== -->
+    <div id="page-klasemen" style="display: none;">
+      <h1 class="page-title">Klasemen sementara</h1>
+      <p class="page-subtitle">ⓘ Peringkat otomatis mengikuti <strong>standar Olympic</strong>: emas → perak → perunggu</p>
+
+      <div class="medal-legend">
+        <div class="legend-pill"><span class="medal-icon medal-gold">🥇</span> <strong>Emas</strong> Juara 1</div>
+        <div class="legend-pill"><span class="medal-icon medal-silver">🥈</span> <strong>Perak</strong> Juara 2</div>
+        <div class="legend-pill"><span class="medal-icon medal-bronze">🥉</span> <strong>Perunggu</strong> Juara 3</div>
+      </div>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:56px;">#</th>
+              <th class="col-unit">Unit kerja</th>
+              <th>Emas</th>
+              <th>Perak</th>
+              <th>Perunggu</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="has-medal"><td><strong>1</strong></td><td class="unit-cell"><div class="unit-name">REGION 11 YOGYAKARTA</div><div class="unit-detail">ⓘ Klik untuk detail</div></td><td>🥇 <strong>3</strong></td><td>-</td><td>-</td><td class="total-cell">3</td></tr>
+            <tr class="has-medal"><td><strong>2</strong></td><td class="unit-cell"><div class="unit-name">REGION 17 DENPASAR</div><div class="unit-detail">ⓘ Klik untuk detail</div></td><td>🥇 <strong>2</strong></td><td>-</td><td>-</td><td class="total-cell">2</td></tr>
+            <tr class="has-medal"><td><strong>3</strong></td><td class="unit-cell"><div class="unit-name">REGION 14 BANJARMASIN</div><div class="unit-detail">ⓘ Klik untuk detail</div></td><td>🥇 <strong>1</strong></td><td>🥈 <strong>1</strong></td><td>🥉 <strong>1</strong></td><td class="total-cell">3</td></tr>
+            <tr class="has-medal"><td><strong>4</strong></td><td class="unit-cell"><div class="unit-name">REGION 10 SEMARANG</div><div class="unit-detail">ⓘ Klik untuk detail</div></td><td>🥇 <strong>1</strong></td><td>-</td><td>🥉 <strong>1</strong></td><td class="total-cell">2</td></tr>
+            <tr class="has-medal"><td><strong>4</strong></td><td class="unit-cell"><div class="unit-name">REGION 16 MANADO</div><div class="unit-detail">ⓘ Klik untuk detail</div></td><td>🥇 <strong>1</strong></td><td>-</td><td>🥉 <strong>1</strong></td><td class="total-cell">2</td></tr>
+            <tr class="has-medal"><td><strong>6</strong></td><td class="unit-cell"><div class="unit-name">REGION 8 JAKARTA 3</div><div class="unit-detail">ⓘ Klik untuk detail</div></td><td>🥇 <strong>1</strong></td><td>-</td><td>-</td><td class="total-cell">1</td></tr>
+            <tr class="has-medal"><td><strong>6</strong></td><td class="unit-cell"><div class="unit-name">VICE PRESIDENT &amp; LEGAL COMPLIANCE DIRECTORATE</div><div class="unit-detail">ⓘ Klik untuk detail</div></td><td>🥇 <strong>1</strong></td><td>-</td><td>-</td><td class="total-cell">1</td></tr>
+            <tr class="has-medal"><td><strong>6</strong></td><td class="unit-cell"><div class="unit-name">CORPORATE BANKING DIRECTORATE</div><div class="unit-detail">ⓘ Klik untuk detail</div></td><td>🥇 <strong>1</strong></td><td>-</td><td>-</td><td class="total-cell">1</td></tr>
+            <tr class="has-medal"><td><strong>9</strong></td><td class="unit-cell"><div class="unit-name">REGION 15 MAKASSAR</div><div class="unit-detail">ⓘ Klik untuk detail</div></td><td>-</td><td>🥈 <strong>3</strong></td><td>-</td><td class="total-cell">3</td></tr>
+            <tr class="has-medal"><td><strong>10</strong></td><td class="unit-cell"><div class="unit-name">REGION 9 BANDUNG</div><div class="unit-detail">ⓘ Klik untuk detail</div></td><td>-</td><td>🥈 <strong>2</strong></td><td>-</td><td class="total-cell">2</td></tr>
+            <tr class="has-medal"><td><strong>11</strong></td><td class="unit-cell"><div class="unit-name">REGION 7 JAKARTA 2</div><div class="unit-detail">ⓘ Klik untuk detail</div></td><td>-</td><td>🥈 <strong>1</strong></td><td>🥉 <strong>1</strong></td><td class="total-cell">2</td></tr>
+            <tr class="has-medal"><td><strong>11</strong></td><td class="unit-cell"><div class="unit-name">REGION 12 SURABAYA</div><div class="unit-detail">ⓘ Klik untuk detail</div></td><td>-</td><td>🥈 <strong>1</strong></td><td>🥉 <strong>1</strong></td><td class="total-cell">2</td></tr>
+            <tr class="has-medal"><td><strong>13</strong></td><td class="unit-cell"><div class="unit-name">REGION 1 MEDAN</div><div class="unit-detail">ⓘ Klik untuk detail</div></td><td>-</td><td>🥈 <strong>1</strong></td><td>-</td><td class="total-cell">1</td></tr>
+            <tr class="has-medal"><td><strong>13</strong></td><td class="unit-cell"><div class="unit-name">REGION 5 BANDAR LAMPUNG</div><div class="unit-detail">ⓘ Klik untuk detail</div></td><td>-</td><td>🥈 <strong>1</strong></td><td>-</td><td class="total-cell">1</td></tr>
+            <tr class="has-medal"><td><strong>13</strong></td><td class="unit-cell"><div class="unit-name">REGION 13 MALANG</div><div class="unit-detail">ⓘ Klik untuk detail</div></td><td>-</td><td>🥈 <strong>1</strong></td><td>-</td><td class="total-cell">1</td></tr>
+            <tr class="has-medal"><td><strong>16</strong></td><td class="unit-cell"><div class="unit-name">REGION 2 PEKANBARU</div><div class="unit-detail">ⓘ Klik untuk detail</div></td><td>-</td><td>-</td><td>🥉 <strong>3</strong></td><td class="total-cell">3</td></tr>
+            <tr class="has-medal"><td><strong>17</strong></td><td class="unit-cell"><div class="unit-name">REGION 3 PADANG</div><div class="unit-detail">ⓘ Klik untuk detail</div></td><td>-</td><td>-</td><td>🥉 <strong>1</strong></td><td class="total-cell">1</td></tr>
+            <tr class="has-medal"><td><strong>17</strong></td><td class="unit-cell"><div class="unit-name">REGION 4 PALEMBANG</div><div class="unit-detail">ⓘ Klik untuk detail</div></td><td>-</td><td>-</td><td>🥉 <strong>1</strong></td><td class="total-cell">1</td></tr>
+            <tr class="has-medal"><td><strong>17</strong></td><td class="unit-cell"><div class="unit-name">NETWORK &amp; RETAIL FUNDING DIRECTORATE</div><div class="unit-detail">ⓘ Klik untuk detail</div></td><td>-</td><td>-</td><td>🥉 <strong>1</strong></td><td class="total-cell">1</td></tr>
+            <tr><td>-</td><td class="unit-cell"><div class="unit-name">REGION 6 JAKARTA 1</div></td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+            <tr><td>-</td><td class="unit-cell"><div class="unit-name">REGION 18 JAYAPURA</div></td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+            <tr><td>-</td><td class="unit-cell"><div class="unit-name">PRESIDENT DIRECTORATE</div></td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+            <tr><td>-</td><td class="unit-cell"><div class="unit-name">MICRO DIRECTORATE</div></td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+            <tr><td>-</td><td class="unit-cell"><div class="unit-name">CONSUMER BANKING DIRECTORATE</div></td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+            <tr><td>-</td><td class="unit-cell"><div class="unit-name">COMMERCIAL BANKING DIRECTORATE</div></td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+            <tr><td>-</td><td class="unit-cell"><div class="unit-name">TREASURY &amp; INTERNATIONAL BANKING DIRECTORATE</div></td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+            <tr><td>-</td><td class="unit-cell"><div class="unit-name">INFORMATION TECHNOLOGY DIRECTORATE</div></td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+            <tr><td>-</td><td class="unit-cell"><div class="unit-name">MANAGEMENT RISK DIRECTORATE</div></td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+            <tr><td>-</td><td class="unit-cell"><div class="unit-name">OPERATIONS DIRECTORATE</div></td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+            <tr><td>-</td><td class="unit-cell"><div class="unit-name">FINANCE &amp; STRATEGY DIRECTORATE</div></td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="doc-note">Unit kerja yang belum meraih medali ditandai dengan strip "-" pada kolom perolehan.</p>
+    </div>
+
+    <!-- ==================== 3. HALAMAN ABOUT ==================== -->
+    <div id="page-about" style="display: none;">
+      <h1 class="page-title">Tentang</h1>
+
+      <div class="about-hero">
+        <div class="about-photo">
+          <img src="images/hero-image-2-transparent.png" alt="Insan BRILiaN" />
+        </div>
+        <div class="about-info">
+          <img src="images/logo-briliansportartcular.png" alt="Brilian Sportartcular" />
+          <p class="about-desc">
+            Brilian Sportartcular 2026 merupakan ajang olahraga dan seni terbesar bagi Insan BRILiaN di seluruh Indonesia. Melalui kompetisi yang menjunjung sportivitas dan sebagai ruang berekspresi, ajang ini menjadi kesempatan untuk saling mengenal, mempererat komunikasi dan kolaborasi lintas unit kerja, serta menjaring talenta di bidang olahraga dan seni.
+          </p>
+          <div class="about-date">📅 15 – 20 November 2026</div>
+        </div>
+      </div>
+
+      <h2 class="about-sub-title">11 cabang yang dipertandingkan</h2>
+
+      <div class="about-sports-grid">
+        <div class="about-sport-card"><div class="about-sport-icon"><img src="images/icon-estafet-run-nusantara-mentari.png" alt="Estafet Run" /></div><div class="about-sport-name">Estafet Run</div></div>
+        <div class="about-sport-card"><div class="about-sport-icon"><img src="images/icon-basket-nusantara-mentari.png" alt="Basket" /></div><div class="about-sport-name">Basket</div></div>
+        <div class="about-sport-card"><div class="about-sport-icon"><img src="images/icon-futsal-nusantara-mentari.png" alt="Futsal" /></div><div class="about-sport-name">Futsal</div></div>
+        <div class="about-sport-card"><div class="about-sport-icon"><img src="images/icon-badminton-nusantara-mentari.png" alt="Badminton" /></div><div class="about-sport-name">Badminton</div></div>
+        <div class="about-sport-card"><div class="about-sport-icon"><img src="images/icon-tenis-meja-nusantara-mentari.png" alt="Tenis Meja" /></div><div class="about-sport-name">Tenis Meja</div></div>
+        <div class="about-sport-card"><div class="about-sport-icon"><img src="images/icon-padel-nusantara-mentari.png" alt="Padel" /></div><div class="about-sport-name">Padel</div></div>
+        <div class="about-sport-card"><div class="about-sport-icon"><img src="images/icon-band-nusantara-mentari.png" alt="Band" /></div><div class="about-sport-name">Band</div></div>
+        <div class="about-sport-card"><div class="about-sport-icon"><img src="images/icon-vocal-group-nusantara-mentari.png" alt="Vocal Group" /></div><div class="about-sport-name">Vocal Group</div></div>
+      </div>
+
+      <div class="about-bottom-row">
+        <div class="about-sport-card"><div class="about-sport-icon"><img src="images/icon-dance-nusantara-mentari.png" alt="Dance" /></div><div class="about-sport-name">Dance</div></div>
+        <div class="about-sport-card"><div class="about-sport-icon"><img src="images/icon-standup-comedy-nusantara-mentari.png" alt="Stand-Up Comedy" /></div><div class="about-sport-name">Stand-Up Comedy</div></div>
+        <div class="about-sport-card"><div class="about-sport-icon"><img src="images/icon-golf-nusantara-mentari.png" onerror="this.onerror=null; this.src='images/icon-padel-nusantara-mentari.png';" alt="Golf" /></div><div class="about-sport-name">Golf</div></div>
+      </div>
+    </div>
+
+  </main>
+
+   <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-logo-box">
+        <img src="images/logo-briliansportartcular.png" alt="Brilian Sportartcular" />
+        <img src="images/logo-brilian-wellbeing.png" alt="BRILiaN Well-being" />
+        <img src="images/logo-brilian-comunity.png" alt="BRILiaN Community" />
+      </div>
+      <div class="copyright">
+        © 2026 PT Bank Rakyat Indonesia (Persero) Tbk.
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT PERPINDAHAN MENU & LIVE COMMENT -->
+  <script>
+        function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+      document.getElementById('drawerOverlay').classList.toggle('open');
+    }
+
+    function showPage(pageName) {
+      document.getElementById('page-home').style.display = 'none';
+      document.getElementById('page-klasemen').style.display = 'none';
+      document.getElementById('page-about').style.display = 'none';
+
+      document.getElementById('btn-home').classList.remove('active');
+      document.getElementById('btn-klasemen').classList.remove('active');
+      document.getElementById('btn-about').classList.remove('active');
+
+      document.getElementById('m-btn-home').classList.remove('active');
+      document.getElementById('m-btn-klasemen').classList.remove('active');
+      document.getElementById('m-btn-about').classList.remove('active');
+
+      document.getElementById('page-' + pageName).style.display = 'block';
+      document.getElementById('btn-' + pageName).classList.add('active');
+      document.getElementById('m-btn-' + pageName).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const form = document.getElementById('supportForm');
+    const commentContainer = document.getElementById('commentContainer');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('userName').value.trim();
+      const unit = document.getElementById('userUnit').value.trim();
+      const text = document.getElementById('userComment').value.trim();
+      if (!name || !unit || !text) return;
+
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      const timestamp = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+
+      const newComment = document.createElement('div');
+      newComment.className = 'comment-item';
+      newComment.innerHTML = `
+        <div class="comment-author">${name}</div>
+        <div class="comment-meta">${unit} · ${timestamp}</div>
+        <p class="comment-text">${text}</p>
+      `;
+
+      commentContainer.prepend(newComment);
+      form.reset();
+    });
+
+      const medalDetailsData = {
+    "REGION 11 YOGYAKARTA": [
+      { sport: "Badminton", medal: "Emas", type: "gold" },
+      { sport: "Padel", medal: "Emas", type: "gold" },
+      { sport: "Band", medal: "Emas", type: "gold" }
+    ],
+    "REGION 17 DENPASAR": [
+      { sport: "Estafet Run", medal: "Emas", type: "gold" },
+      { sport: "Basket", medal: "Emas", type: "gold" }
+    ],
+    "REGION 14 BANJARMASIN": [
+      { sport: "Futsal", medal: "Emas", type: "gold" },
+      { sport: "Tenis Meja", medal: "Perak", type: "silver" },
+      { sport: "Vocal Group", medal: "Perunggu", type: "bronze" }
+    ],
+    "REGION 10 SEMARANG": [
+      { sport: "Dance", medal: "Emas", type: "gold" },
+      { sport: "Badminton", medal: "Perunggu", type: "bronze" }
+    ],
+    "REGION 16 MANADO": [
+      { sport: "Vocal Group", medal: "Emas", type: "gold" },
+      { sport: "Basket", medal: "Perunggu", type: "bronze" }
+    ],
+    "REGION 8 JAKARTA 3": [
+      { sport: "Tenis Meja", medal: "Emas", type: "gold" }
+    ],
+    "VICE PRESIDENT & LEGAL COMPLIANCE DIRECTORATE": [
+      { sport: "Golf", medal: "Emas", type: "gold" }
+    ],
+    "CORPORATE BANKING DIRECTORATE": [
+      { sport: "Stand-Up Comedy", medal: "Emas", type: "gold" }
+    ],
+    "REGION 15 MAKASSAR": [
+      { sport: "Estafet Run", medal: "Perak", type: "silver" },
+      { sport: "Basket", medal: "Perak", type: "silver" },
+      { sport: "Futsal", medal: "Perak", type: "silver" }
+    ],
+    "REGION 9 BANDUNG": [
+      { sport: "Band", medal: "Perak", type: "silver" },
+      { sport: "Dance", medal: "Perak", type: "silver" }
+    ],
+    "REGION 7 JAKARTA 2": [
+      { sport: "Badminton", medal: "Perak", type: "silver" },
+      { sport: "Tenis Meja", medal: "Perunggu", type: "bronze" }
+    ],
+    "REGION 12 SURABAYA": [
+      { sport: "Padel", medal: "Perak", type: "silver" },
+      { sport: "Basket", medal: "Perunggu", type: "bronze" }
+    ],
+    "REGION 1 MEDAN": [
+      { sport: "Stand-Up Comedy", medal: "Perak", type: "silver" }
+    ],
+    "REGION 5 BANDAR LAMPUNG": [
+      { sport: "Vocal Group", medal: "Perak", type: "silver" }
+    ],
+    "REGION 13 MALANG": [
+      { sport: "Golf", medal: "Perak", type: "silver" }
+    ],
+    "REGION 2 PEKANBARU": [
+      { sport: "Futsal", medal: "Perunggu", type: "bronze" },
+      { sport: "Dance", medal: "Perunggu", type: "bronze" },
+      { sport: "Band", medal: "Perunggu", type: "bronze" }
+    ],
+    "REGION 3 PADANG": [
+      { sport: "Padel", medal: "Perunggu", type: "bronze" }
+    ],
+    "REGION 4 PALEMBANG": [
+      { sport: "Estafet Run", medal: "Perunggu", type: "bronze" }
+    ],
+    "NETWORK & RETAIL FUNDING DIRECTORATE": [
+      { sport: "Golf", medal: "Perunggu", type: "bronze" }
+    ]
+  };
+
+  function toTitleCase(str) {
+    return str.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+  }
+
+  document.querySelectorAll('#page-klasemen tbody tr.has-medal').forEach(row => {
+    row.addEventListener('click', () => {
+      const detailLabel = row.querySelector('.unit-detail');
+      const nextRow = row.nextElementSibling;
+
+      // Tutup kembali jika detail sedang terbuka
+      if (nextRow && nextRow.classList.contains('detail-expand-row')) {
+        nextRow.remove();
+        row.classList.remove('expanded');
+        if (detailLabel) detailLabel.textContent = 'ⓘ Klik untuk detail';
+        return;
+      }
+
+      // Buka baris detail di bawah baris unit kerja
+      const unitName = row.querySelector('.unit-name').textContent.trim();
+      const details = medalDetailsData[unitName] || [];
+      const titleFormatted = 'Detail ' + toTitleCase(unitName);
+
+      const itemsHtml = details.map(item => {
+        const icon = item.type === 'gold' ? '🥇' : item.type === 'silver' ? '🥈' : '🥉';
+        return `
+          <div class="detail-expand-item">
+            <span class="medal-icon medal-${item.type}">${icon}</span>
+            <span><strong>${item.medal}</strong> · ${item.sport}</span>
+          </div>
+        `;
+      }).join('');
+
+      const expandTr = document.createElement('tr');
+      expandTr.className = 'detail-expand-row';
+      expandTr.innerHTML = `
+        <td colspan="6">
+          <div class="detail-expand-box">
+            <div class="detail-expand-title">${titleFormatted}</div>
+            <div class="detail-expand-list">${itemsHtml}</div>
+          </div>
+        </td>
+      `;
+
+      row.classList.add('expanded');
+      if (detailLabel) detailLabel.textContent = 'ⓘ Tutup detail';
+      row.insertAdjacentElement('afterend', expandTr);
+    });
+  });
+
+  </script>
+
+</body>
+</html>
